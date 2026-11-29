@@ -108,3 +108,18 @@ python -m pytest tests/ -v
 python -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --reload
 ```
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser to access the modern pastel **CasaPredict** valuation interface.
+
+### 5. Run with Docker (API + MongoDB)
+The repository ships a `Dockerfile` and a `docker-compose.yml` that run the FastAPI inference service together with MongoDB 7:
+```bash
+docker compose up --build
+```
+- Web UI: [http://localhost:8000/](http://localhost:8000/) · API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+- The API image is based on `python:3.11-slim`, runs as a non-root user, and has a `HEALTHCHECK` against `/health`.
+- The API waits for MongoDB's health check before starting, and prediction history is stored in the `mongo_data` named volume.
+
+To run only the API container against an existing MongoDB:
+```bash
+docker build -t casapredict .
+docker run -p 8000:8000 -e MONGODB_URI="mongodb://host.docker.internal:27017" casapredict
+```

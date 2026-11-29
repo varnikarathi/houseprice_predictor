@@ -1,0 +1,36 @@
+# CasaPredict local stack: FastAPI inference service + MongoDB
+#
+#   docker compose up --build
+#
+# Web UI:   http://localhost:8000/
+# API docs: http://localhost:8000/docs
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    image: casapredict:latest
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:
