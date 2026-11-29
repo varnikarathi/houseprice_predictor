@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 CasaPredict — King County House Price Prediction Application Entrypoint
-Author: Varnika Rathi (Reg No: 12318240, Roll No: 66)
+Author: Varnika Rathi
 GitHub Repository: https://github.com/varnikarathi/houseprice_predictor
 """
 import os
@@ -41,7 +41,7 @@ from src.api import app
 if __name__ == "__main__":
     print("=" * 70)
     print("  CasaPredict — King County House Price Prediction Microservice")
-    print("  Author: Varnika Rathi | Reg No: 12318240 | Roll No: 66")
+    print("  Author: Varnika Rathi")
     print("  Dataset: King County, WA (21,411 Verified Residential Sales)")
     print("  Model: Random Forest Regressor (R² = 0.8724, MAE = $67,108.53)")
     print(f"  Working Directory: {project_root}")
