@@ -12,7 +12,6 @@ An end-to-end, production-grade Automated Valuation Model (AVM) estimating resid
 
 ## 🔗 Project Links & Documentation
 - **Official GitHub Repository**: [https://github.com/varnikarathi/houseprice_predictor](https://github.com/varnikarathi/houseprice_predictor)
-- **Author**: Varnika Rathi | **Reg No**: 12318240 | **Roll No**: 66
 - **Local Application URL**: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 - **Interactive Swagger API Docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 - **Local Artifacts**: Generated technical reports and presentation slide decks are maintained in the local `reports/` directory.
